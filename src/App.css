@@ -1,0 +1,922 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f5f0df;
+  background: #080b10;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --gold: #e5c36b;
+  --gold-light: #ffe6a0;
+  --gold-dark: #9b7938;
+  --bg: #080b10;
+  --card: #111821;
+  --card-light: #18232d;
+  --muted: #a6b0b6;
+  --border: rgba(229,195,107,.24);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #f5f0df;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(173,129,49,.20), transparent 48%),
+    radial-gradient(ellipse at 100% 50%, rgba(31,67,70,.13), transparent 40%),
+    #080b10;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .12;
+  background-image:
+    linear-gradient(30deg, transparent 48%, #b18d45 49%, transparent 50%),
+    linear-gradient(150deg, transparent 48%, #b18d45 49%, transparent 50%);
+  background-size: 65px 65px;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* LOGIN */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(195,148,59,.20), transparent 38%),
+    radial-gradient(circle at bottom, rgba(25,75,65,.20), transparent 45%),
+    #080b10;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px 35px;
+  text-align: center;
+  background: linear-gradient(145deg, #19232c, #0d131b);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 25px 80px #000b, inset 0 1px 0 #ffffff0b;
+  backdrop-filter: blur(18px);
+}
+
+.auth-logo {
+  color: var(--gold);
+  font-size: 62px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 35px #d8b65c66;
+}
+
+.auth-card h1 {
+  color: var(--gold-light);
+  letter-spacing: 5px;
+  font-size: 27px;
+}
+
+.auth-tagline {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.gold-line {
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 28px auto;
+}
+
+.auth-card h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.auth-card form {
+  text-align: left;
+}
+
+.auth-card label {
+  display: block;
+  color: #e4ce98;
+  font-size: 12px;
+  margin: 15px 0 7px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 15px;
+  color: white;
+  background: #090f16;
+  border: 1px solid #34414b;
+  border-radius: 10px;
+  outline: none;
+  transition: .25s;
+}
+
+.auth-card input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #d8b65c18;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  color: #111820;
+  background: linear-gradient(110deg, #bd9847, #ffe5a0, #c39c4b);
+  border: none;
+  border-radius: 10px;
+  font-weight: 800;
+  box-shadow: 0 7px 25px #d8b65c24;
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px #d8b65c40;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  color: #b7c2c8;
+  font-size: 12px;
+}
+
+.demo-note {
+  display: block;
+  color: #82919a;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  max-width: 1250px;
+  margin: auto;
+  padding: 28px;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  color: var(--gold);
+  font-size: 42px;
+  text-shadow: 0 0 25px #d8b65c66;
+}
+
+.brand h1 {
+  color: var(--gold-light);
+  letter-spacing: 3px;
+  font-size: 22px;
+}
+
+.brand p {
+  color: #9ba8ae;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.logout-btn {
+  padding: 11px 19px;
+  color: var(--gold);
+  background: #111923;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.logout-btn:hover {
+  background: var(--gold);
+  color: #10151b;
+  transform: translateY(-2px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  margin: 20px 0;
+  background: #111923ed;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px #0004;
+}
+
+.sidebar h2 {
+  color: var(--gold);
+  font-size: 16px;
+  margin-right: 15px;
+}
+
+.sidebar-label {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nav-button, .nav-active {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.nav-button {
+  color: #c4cdd1;
+  background: #1a2631;
+  border: 1px solid #35414b;
+}
+
+.nav-button:hover {
+  border-color: var(--gold-dark);
+  color: var(--gold-light);
+}
+
+.nav-active {
+  color: #111820;
+  background: linear-gradient(110deg, #bd9847, #f3d98c);
+  border: 1px solid var(--gold);
+  font-weight: 800;
+}
+
+/* WELCOME */
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  margin-top: 30px;
+  background:
+    radial-gradient(circle at 90% 10%, #d8b65c20, transparent 35%),
+    linear-gradient(120deg, #1d3036, #111923 70%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px #0004;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.welcome h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #b4c2c6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.welcome-symbol {
+  color: var(--gold);
+  font-size: 70px;
+  filter: drop-shadow(0 0 20px #d8b65c66);
+}
+
+/* PROFILE */
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 23px;
+  margin-top: 22px;
+  background: linear-gradient(135deg, #18232d, #101820);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.profile-avatar {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: #29313a;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.profile-info h2 {
+  font-size: 17px;
+}
+
+.profile-info p {
+  color: #9caaae;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.profile-info span {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 23px 0;
+}
+
+.stat-card {
+  padding: 24px 15px;
+  text-align: center;
+  background: linear-gradient(145deg, #1a2630, #10171f);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: .25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #d8b65c88;
+  box-shadow: 0 12px 30px #0005;
+}
+
+.stat-card span {
+  font-size: 27px;
+}
+
+.stat-card h2 {
+  color: var(--gold-light);
+  font-size: 25px;
+  margin: 11px 0 5px;
+}
+
+.stat-card p {
+  color: #a5b0b5;
+  font-size: 11px;
+}
+
+/* PROGRESS */
+
+.progress-section, .content-section {
+  padding: 28px;
+  margin-bottom: 23px;
+  background: linear-gradient(145deg, #18232d, #10171f);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #0003;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+}
+
+.level-badge, .count-badge {
+  padding: 9px 14px;
+  color: var(--gold-light);
+  background: #342d1d;
+  border: 1px solid #a88a4566;
+  border-radius: 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.progress-track {
+  height: 12px;
+  margin-top: 23px;
+  overflow: hidden;
+  background: #080e14;
+  border: 1px solid #34404a;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9b7938, #e5c36b, #fff0b6);
+  border-radius: 20px;
+  box-shadow: 0 0 15px #e5c36b66;
+  transition: width .5s ease;
+}
+
+.progress-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  color: #aab9bd;
+  font-size: 11px;
+}
+
+/* SECTION TEXT */
+
+.section-description {
+  margin-top: 10px;
+  margin-bottom: 22px;
+  color: #a6b0b6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* PRAYERS */
+
+.prayer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+}
+
+.prayer-card {
+  padding: 21px 10px;
+  text-align: center;
+  background: linear-gradient(145deg, #202d35, #131d25);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: .25s;
+}
+
+.prayer-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px #0005;
+}
+
+.prayer-icon {
+  font-size: 29px;
+}
+
+.prayer-card h3 {
+  color: var(--gold-light);
+  margin: 11px 0 5px;
+  font-size: 15px;
+}
+
+.prayer-card p {
+  color: #a4b0b4;
+  font-size: 10px;
+  margin-bottom: 13px;
+}
+
+/* QURAN */
+
+.quran-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.quran-card {
+  padding: 19px 10px;
+  text-align: center;
+  background: linear-gradient(145deg, #202d35, #131d25);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.quran-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px #0005;
+}
+
+.quran-card span {
+  font-size: 27px;
+}
+
+.quran-card h3 {
+  color: var(--gold-light);
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+/* BUTTONS */
+
+.complete-btn, .completed {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.complete-btn {
+  color: var(--gold-light);
+  background: #111a22;
+  border: 1px solid var(--gold-dark);
+}
+
+.complete-btn:hover {
+  color: #111820;
+  background: var(--gold);
+}
+
+.completed {
+  color: #c4ebd2;
+  background: #173c31;
+  border: 1px solid #43845a;
+}
+
+/* GOOD DEEDS */
+
+.task-list {
+  display: grid;
+  gap: 13px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background: linear-gradient(110deg, #202d35, #131d25);
+  border: 1px solid #34434b;
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.task-card:hover {
+  border-color: var(--gold-dark);
+  transform: translateX(3px);
+}
+
+.task-icon {
+  font-size: 27px;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.task-info small {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* REMINDER */
+
+.reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  margin: 23px 0;
+  background: linear-gradient(120deg, #202b30, #131c23);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 13px;
+}
+
+.reminder span {
+  font-size: 30px;
+}
+
+.reminder h3 {
+  color: var(--gold-light);
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.reminder p {
+  color: #b4c2c6;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-section, .admin-panel, .admin-card, .admin-users {
+  background: linear-gradient(145deg, #18232d, #10171f);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.admin-section, .admin-panel {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.admin-card {
+  padding: 18px;
+}
+
+.admin-section h2, .admin-panel h2 {
+  color: var(--gold-light);
+}
+
+.admin-section button, .admin-panel button {
+  border-radius: 8px;
+}
+
+.admin-users {
+  padding: 15px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 32px 10px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer h3 {
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  font-size: 18px;
+}
+
+.footer p {
+  color: #a2afb4;
+  font-size: 11px;
+  margin: 9px 0;
+}
+
+.footer span {
+  color: #7d8b92;
+  font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .prayer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quran-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 14px;
+  }
+
+  .sidebar {
+    position: static;
+    gap: 7px;
+  }
+
+  .sidebar h2 {
+    width: 100%;
+  }
+
+  .sidebar-label {
+    display: none;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  .brand p {
+    font-size: 9px;
+  }
+
+  .brand-icon {
+    font-size: 29px;
+  }
+
+  .welcome {
+    padding: 25px 18px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .welcome-symbol {
+    font-size: 43px;
+  }
+
+  .progress-section, .content-section {
+    padding: 19px 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 16px;
+  }
+
+  .prayer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quran-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .task-card {
+    gap: 9px;
+    padding: 12px 9px;
+  }
+
+  .task-info strong {
+    font-size: 11px;
+  }
+
+  .complete-btn, .completed {
+    padding: 8px;
+    font-size: 9px;
+  }
+
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 23px;
+  }
+
+  .dash-header {
+    align-items: flex-start;
+  }
+
+  .logout-btn {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .progress-details {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats {
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 17px 8px;
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* DEEN QUEST - CSS ONLY KAABA INSPIRED THEME */
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 45%, #26301d 0%, #10160e 35%, #030604 80%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Golden Islamic geometric atmosphere */
+body::before {
+  display: block !important;
+  z-index: 0 !important;
+  opacity: .13 !important;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 35px, #c49a43 36px, transparent 37px),
+    repeating-linear-gradient(-45deg, transparent 0 35px, #c49a43 36px, transparent 37px) !important;
+  background-size: 75px 75px !important;
+}
+
+/* Kaaba-inspired decorative centerpiece */
+.welcome {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 50%, #8c692d30, transparent 35%),
+    linear-gradient(115deg, #080b07, #17180f 65%, #090b07) !important;
+}
+
+.welcome::after {
+  content: "🕋";
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(65px, 10vw, 115px);
+  opacity: .85;
+  filter: drop-shadow(0 0 22px #d9ae4d66);
+  pointer-events: none;
+}
+
+.welcome-symbol {
+  display: none;
+}
+
+/* Premium black glass panels */
+.profile-section,
+.stat-card,
+.progress-section,
+.content-section,
+.prayer-card,
+.quran-card,
+.task-card,
+.reminder,
+.admin-section,
+.admin-panel,
+.admin-card,
+.admin-users {
+  background: linear-gradient(145deg, rgba(25,25,16,.96), rgba(5,9,6,.97)) !important;
+  border-color: rgba(222,177,83,.45) !important;
+  box-shadow: 0 10px 30px #0008, inset 0 1px #f4d58b0c !important;
+}
+
+/* Gold headings */
+h1, h2, h3,
+.brand h1,
+.stat-card h2,
+.prayer-card h3,
+.quran-card h3,
+.reminder h3 {
+  text-shadow: 0 0 15px #d9ae4d20;
+}
+
+/* Gold buttons */
+.auth-submit,
+.nav-active {
+  background: linear-gradient(120deg, #a8792b, #ffe4a0, #bd8c38) !important;
+  color: #171006 !important;
+}
+
+/* Gold borders on hover */
+.stat-card:hover,
+.prayer-card:hover,
+.quran-card:hover,
+.task-card:hover {
+  border-color: #f4d58b !important;
+  box-shadow: 0 8px 30px #d9ae4d20 !important;
+}
